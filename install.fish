@@ -1,6 +1,6 @@
 #!/usr/bin/env fish
 # Bootstrap supports both: curl ... | fish and local execution.
-set -l repo "https://github.com/Pixelspy123/behemoth-kitty/archive/refs/heads/main.tar.gz"
+set -l repo "https://github.com/Pixelspy123/Kitty-setup-for-my-rice/archive/refs/heads/main.tar.gz"
 set -l tmp (mktemp -d)
 or begin
     echo "Could not create temporary directory." >&2

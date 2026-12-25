@@ -4,10 +4,10 @@ A coordinated Kitty + Fish + Bash theme for Arch-based Linux.
 
 ## One-command install
 
-After this repository is published to `Pixelspy123/behemoth-kitty`, run:
+After this repository is published to `Pixelspy123/Kitty-setup-for-my-rice`, run:
 
 ```fish
-curl -fsSL https://raw.githubusercontent.com/Pixelspy123/behemoth-kitty/main/install.fish | fish
+curl -fsSL https://raw.githubusercontent.com/Pixelspy123/Kitty-setup-for-my-rice/main/install.fish | fish
 ```
 
 The bootstrap downloads the repository archive, runs the installer, and cleans up its temporary files. It does not require cloning the repository first.
@@ -45,6 +45,10 @@ The Kitty palette is reconstructed from the supplied Fish/Fastfetch colors becau
 
 ![Desktop overview with Kitty, Fastfetch, and the Behemoth desktop](screenshots/desktop-overview.webp)
 
+### Behemoth Kitty desktop
+
+![Behemoth Kitty desktop with the updated terminal setup](screenshots/behemoth-kitty-desktop.webp)
+
 ### Fish shell
 
 ![Fastfetch running in Fish with the Behemoth Kitty theme](screenshots/fastfetch-fish.webp)
@@ -52,3 +56,10 @@ The Kitty palette is reconstructed from the supplied Fish/Fastfetch colors becau
 ### Bash shell
 
 ![Fastfetch running in Bash with the alternate ASCII-art layout](screenshots/fastfetch-bash.webp)
+
+
+## Full screen recording
+
+Watch the complete 3-minute-29-second Behemoth Kitty demonstration:
+
+[Watch the full Behemoth Kitty demo (MP4)](https://github.com/Pixelspy123/Kitty-setup-for-my-rice/releases/tag/v1.1.1)
