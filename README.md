@@ -57,9 +57,14 @@ The Kitty palette is reconstructed from the supplied Fish/Fastfetch colors becau
 
 ![Fastfetch running in Bash with the alternate ASCII-art layout](screenshots/fastfetch-bash.webp)
 
-
 ## Full screen recording
 
 Watch the complete 3-minute-29-second Behemoth Kitty demonstration:
 
-[Watch the full Behemoth Kitty demo (MP4)](https://github.com/Pixelspy123/Kitty-setup-for-my-rice/releases/tag/v1.1.1)
+[![Watch the Behemoth Kitty full desktop demonstration](https://img.youtube.com/vi/aLLJcRq9cCM/maxresdefault.jpg)](https://youtu.be/aLLJcRq9cCM)
+
+**[▶ Watch on YouTube](https://youtu.be/aLLJcRq9cCM)**
+
+Prefer downloading the original video?
+
+[Download the full Behemoth Kitty demo (MP4)](https://github.com/Pixelspy123/Kitty-setup-for-my-rice/releases/tag/v1.1.1)
