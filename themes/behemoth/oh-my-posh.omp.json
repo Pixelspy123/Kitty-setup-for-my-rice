@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "valid_line": {"template": "> ", "background": "transparent"},
+  "secondary_prompt": {"template": " ", "background": "transparent"},
+  "error_line": {"template": "<#d9a5a5></> ", "background": "transparent"},
+  "upgrade": {"source": "cdn", "interval": "168h", "auto": false, "notice": false},
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "leading_diamond": "<#d9bfa3>┏</>",
+      "segments": [
+        {"type":"time","style":"diamond","foreground":"#e8c7a1","options":{"time_format":"01/02/2006 @ 3:04:05 PM MST"},"template":"[<#e8c7a1>󰃭</> {{ .CurrentDate | date .Format }}]"},
+        {"type":"session","style":"plain","foreground":"#d9a5a5","template":"[<#d9a5a5>󰀄</> {{ .UserName }} :: <#c6b1d9>󰍹</> <#c6b1d9>{{ .HostName }}</>]"},
+        {"type":"battery","style":"plain","foreground":"#d9bfa3","options":{"charged_icon":"<#f0e6d8></> ","charging_icon":"<#b8c6a0></> ","discharging_icon":"<#d6a98c></> "},"template":"[{{ if not .Error }}{{ .Icon }}{{ .Percentage }}{{ end }}{{ .Error }}]","foreground_templates":["{{if eq \"Charging\" .State.String}}#b8c6a0{{end}}","{{if eq \"Discharging\" .State.String}}#d6a98c{{end}}","{{if eq \"Full\" .State.String}}#b8c6a0{{end}}"]}
+      ]
+    },
+    {
+      "type":"prompt","alignment":"left","leading_diamond":"<#d9bfa3>┣</>","newline":true,
+      "segments":[
+        {"type":"az","style":"diamond","foreground":"#c6b1d9","template":"[<#c6b1d9></> Subscription: <#d9bfa3>{{ .Name }}</>]"},
+        {"type":"azd","style":"diamond","foreground":"#c6b1d9","template":"[<#c6b1d9></> Azure Developer CLI Environment: <#d9bfa3>{{ .DefaultEnvironment }}</> :: <#d9bfa3>{{ .Version }}</>]"},
+        {"type":"aws","style":"diamond","foreground":"#c6b1d9","template":"[<#c6b1d9></> <#d9bfa3>{{ .Profile }}</>{{if .Region}}@<#d9bfa3>{{ .Region }}</>{{end}}]"},
+        {"type":"gcp","style":"diamond","foreground":"#c6b1d9","template":"[<#c6b1d9></> <#d9bfa3>{{ .Project }}</> :: <#d9bfa3>{{.Account}}</>]"},
+        {"type":"kubectl","style":"diamond","foreground":"#b8c6a0","template":"[<#b8c6a0>󱃾</> <#d9bfa3>{{.Context}}</>{{if .Namespace}} :: <#d9bfa3>{{.Namespace}}</>{{end}}]"},
+        {"type":"project","style":"diamond","foreground":"#d6a98c","template":"[{{ if .Error }}{{ .Error }}{{ else }}{{ if .Name }}<#d6a98c>󰆧</> {{ .Name }}{{ end }}{{ if .Target }} {{ .Target }}{{ end }}{{ end }}]"}
+      ]
+    },
+    {
+      "type":"prompt","alignment":"left","leading_diamond":"<#d9bfa3>┣</>","newline":true,
+      "segments":[
+        {"type":"path","style":"diamond","foreground":"#b8c6a0","options":{"style":"full"},"template":"[<#b8c6a0>󰉋</> <#b8c6a0>{{ .Path }}</>]"},
+        {"type":"git","style":"plain","foreground":"#e8c7a1","template":"[<#e8c7a1>{{ .UpstreamIcon }} </>{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{end}}{{if .Working.Changed}} <#e8c7a1></> {{ .Working.String }}{{end}}{{if and (.Working.Changed) (.Staging.Changed)}} |{{end}}{{if .Staging.Changed}} <#e8c7a1></> {{ .Staging.String }}{{end}}{{if gt .StashCount 0}} <#e8c7a1></> {{ .StashCount }}{{end}}]"}
+      ]
+    },
+    {
+      "type":"prompt","alignment":"left","leading_diamond":"<#d9bfa3>└─</>","newline":true,
+      "segments":[
+        {"type":"root","style":"diamond","foreground":"#d6a98c","template":"<#d6a98c>[#]</>"},
+        {"type":"status","style":"diamond","foreground":"#d9a5a5","template":"[<#d9a5a5></> Error, check your command]"},
+        {"type":"text","style":"diamond","foreground":"#c6b1d9","template":">"}
+      ]
+    }
+  ],
+  "version": 4,
+  "final_space": true
+}

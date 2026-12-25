@@ -1,0 +1,59 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = true
+format = "[┏](#cba6f7)$os$username[ :: ](#f9e2af)$hostname\n[┣](#cba6f7)[$directory](#fab387) $git_branch$git_status\n[└─](#cba6f7)$character"
+palette = 'cozy'
+
+[palettes.cozy]
+pink = '#fab387'
+mauve = '#fab387'
+sage = '#f9e2af'
+peach = '#f9e2af'
+muted = '#f9e2af'
+text = '#f9e2af'
+
+[os]
+disabled = false
+style = 'fg:peach'
+format = '[$symbol ]($style)'
+
+[os.symbols]
+Arch = '󰣇'
+Linux = '󰌽'
+
+[username]
+show_always = true
+style_user = 'fg:mauve'
+format = '[$user]($style)'
+
+[hostname]
+ssh_only = false
+style = 'fg:muted'
+format = '[$hostname]($style)'
+
+[directory]
+style = 'fg:mauve'
+format = '[󰉋 $path]($style)'
+truncation_length = 3
+truncation_symbol = '…/'
+
+[git_branch]
+symbol = ' '
+style = 'fg:peach'
+format = '[$symbol$branch]($style) '
+
+[git_status]
+style = 'fg:peach'
+format = '[$all_status$ahead_behind]($style)'
+
+[character]
+success_symbol = '[❯](fg:peach)'
+error_symbol = '[❯](fg:peach)'
+vimcmd_symbol = '[❮](fg:peach)'
+
+[cmd_duration]
+min_time = 2000
+show_milliseconds = false
+format = '[󰔛 $duration](fg:muted) '
+
+[line_break]
+disabled = false
