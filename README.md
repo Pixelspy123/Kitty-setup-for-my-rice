@@ -39,6 +39,16 @@ Re-running the installer updates the theme without replacing that original resto
 
 The Kitty palette is reconstructed from the supplied Fish/Fastfetch colors because the original Kitty theme files were not present in the audit. The font is JetBrainsMono Nerd Font. An existing `~/.config/kitty/themes/serpantinum.conf` is preserved and used as the base; the bundled Serpantinum file is installed only when that file does not already exist. Behemoth's accent overlay does not set `foreground` or `background`.
 
-file:///home/ritom/Pictures/Screenshots/Screenshot_2026-12-25-234543.png
-file:///home/ritom/Pictures/Screenshots/Screenshot_2026-12-25-234551.png
-file:///home/ritom/Pictures/Screenshots/Screenshot_2026-12-25-234609.png
+## Screenshots
+
+### Desktop overview
+
+![Desktop overview with Kitty, Fastfetch, and the Behemoth desktop](screenshots/desktop-overview.webp)
+
+### Fish shell
+
+![Fastfetch running in Fish with the Behemoth Kitty theme](screenshots/fastfetch-fish.webp)
+
+### Bash shell
+
+![Fastfetch running in Bash with the alternate ASCII-art layout](screenshots/fastfetch-bash.webp)
