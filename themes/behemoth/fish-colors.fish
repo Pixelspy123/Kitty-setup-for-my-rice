@@ -21,12 +21,7 @@ end
 
 if status is-interactive
     set -g fish_greeting ""
-    if command -q fastfetch
-        fastfetch --config "$behemoth_config_dir/fastfetch/config.jsonc"
-    end
-    if command -q kotofetch
-        kotofetch --translation english,romaji --quote-color "#f9e2af" --translation-color "#b4befe" --bold true --border false --animation none
-    end
+
     if command -q oh-my-posh
         oh-my-posh init fish --config "$behemoth_config_dir/oh-my-posh/tokyo.omp.json" | source
     end
