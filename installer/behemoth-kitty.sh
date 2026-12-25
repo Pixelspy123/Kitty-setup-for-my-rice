@@ -143,21 +143,56 @@ apply_theme() {
   if [ ! -f "$HOME/.bashrc" ]; then
     : > "$HOME/.bashrc"
   fi
-  if ! grep -q '^# >>> Behemoth Kitty >>>$' "$HOME/.bashrc"; then
-    cat >> "$HOME/.bashrc" <<'EOF'
+  # Rebuild the managed block without touching other Bash customizations.
+  bashrc_mode=$(stat -c '%a' "$HOME/.bashrc")
+  bashrc_tmp=$(mktemp "$HOME/.bashrc.XXXXXX")
+  trap 'rm -f "$bashrc_tmp"' EXIT HUP INT TERM
+  awk '
+    /^# >>> Behemoth Kitty >>>$/ { inside=1; next }
+    /^# <<< Behemoth Kitty <<</ { inside=0; next }
+    !inside { print }
+  ' "$HOME/.bashrc" > "$bashrc_tmp"
 
-# >>> Behemoth Kitty >>>
-if [[ $- == *i* ]]; then
+  bashrc_has_starship=0
+  bashrc_has_fastfetch=0
+
+  if grep -Ev '^[[:space:]]*#' "$bashrc_tmp" |
+     grep -Eq 'starship[[:space:]]+init[[:space:]]+bash'; then
+    bashrc_has_starship=1
+  fi
+
+  if grep -Ev '^[[:space:]]*#' "$bashrc_tmp" |
+     grep -Eq '(^|[;&|[:space:]])fastfetch([[:space:]]|$)'; then
+    bashrc_has_fastfetch=1
+  fi
+
+  cat "$bashrc_tmp" > "$HOME/.bashrc"
+  chmod "$bashrc_mode" "$HOME/.bashrc"
+  rm -f "$bashrc_tmp"
+  trap - EXIT HUP INT TERM
+
+  {
+    printf '\n%s\n' '# >>> Behemoth Kitty >>>'
+    printf '%s\n' 'if [[ $- == *i* ]]; then'
+
+    if [ "$bashrc_has_starship" -eq 0 ]; then
+      cat <<'EOF'
     if command -v starship >/dev/null 2>&1; then
         eval "$(starship init bash)"
     fi
+EOF
+    fi
+
+    if [ "$bashrc_has_fastfetch" -eq 0 ]; then
+      cat <<'EOF'
     if command -v fastfetch >/dev/null 2>&1; then
         fastfetch --config "${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/config-bash.jsonc"
     fi
-fi
-# <<< Behemoth Kitty <<<
 EOF
-  fi
+    fi
+
+    printf '%s\n' 'fi' '# <<< Behemoth Kitty <<<'
+  } >> "$HOME/.bashrc"
 
   if [ ! -f "$HOME/.bash_profile" ]; then
     printf '%s\n' '[[ -f ~/.bashrc ]] && . ~/.bashrc' > "$HOME/.bash_profile"
